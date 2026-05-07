@@ -4,11 +4,11 @@
   become: true
   vars_prompt:
     - name: "username"
-      prompt: "Enter the user name"
+      prompt: "Enter the user name that will be created"
       private: false
 
     - name: "password"
-      prompt: "Enter the user password"
+      prompt: "Enter the password for the new user"
       private: true
 
     - name: "sudo_privilege_string"
