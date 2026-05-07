@@ -1,5 +1,5 @@
 ---
-git_path: "~/git"
+git_path: "~/Luciano/git"
 datacenter_path: "{{ git_path }}/datacenter"
 ansible_path: "{{ datacenter_path }}/01-ansible"
 packer_path: "{{ datacenter_path }}/02-packer"
