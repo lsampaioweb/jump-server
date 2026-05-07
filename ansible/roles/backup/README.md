@@ -1,17 +1,25 @@
-## **Setup Ubuntu Server/Desktop 24.04 - Backup Role**
+# Backup Role for Ubuntu Server/Desktop 24.04
 
-To perform a backup of the Ubuntu Server 24.04, run the following command in the terminal:
+This role runs baseline package maintenance used by the backup workflow.
+
+#
+### 1. Run the Backup Playbook
+
+Execute the following command in the target machine:
 
 ```bash
 ansible-playbook backup.yml
+ansible-playbook backup.yml -e "inventory_hosts=desktop"
 ```
 
-### **Tasks Overview**
+### 2. Tasks Performed
 
-1. **Backing Up Data**: This task will create a backup of the specified data on the server. The backup could include files, directories, databases, or system configurations based on the server’s requirements.
+- Updates the package cache.
+- Performs a safe package upgrade.
 
----
+[Go Back](../../README.md)
 
-### **Author**
+#
+### Created by:
 
-- Luciano Sampaio
+1. Luciano Sampaio.

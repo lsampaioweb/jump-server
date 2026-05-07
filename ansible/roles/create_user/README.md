@@ -18,9 +18,9 @@ ansible-playbook create_user.yml -e "inventory_hosts=desktop"
 ### 2. Tasks Performed
 
 ### Creating a User Account
-- Creates a **local user account** with a **hashed password**.
-- Assigns **sudo privileges** if enabled.
-- Configures **password-less sudo** for the user when `sudo_privilege: true`.
+- Creates a **local user account** using a **hashed password**.
+- Adds the user to the **sudo** group when sudo privileges are requested.
+- Creates a **sudoers** rule with password-less sudo when `sudo_privilege: true`.
 
 [Go Back](../../README.md)
 

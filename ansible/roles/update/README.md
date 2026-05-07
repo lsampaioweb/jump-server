@@ -1,4 +1,4 @@
-## Update Ubuntu Server/Desktop 24.04
+## Update Role for Ubuntu Server/Desktop 24.04
 
 This role updates all installed packages on an **Ubuntu Server/Desktop 24.04**, ensuring the system is up-to-date with the latest security patches and software versions.
 
@@ -19,9 +19,9 @@ ansible-playbook update.yml -e "inventory_hosts=desktop"
 
 ### Updating Packages
 - Refreshes the **APT cache** before upgrading.
-- Performs a **full upgrade** (`apt full-upgrade`), allowing package removals where needed to resolve dependencies.
-- Runs `autoremove` and `autoclean` to free up disk space.
-- Reboots the machine if required after the update.
+- Performs a **full upgrade**.
+- Runs `autoremove` and `autoclean`.
+- Allows reboot when required by the package update process.
 
 [Go Back](../../README.md)
 

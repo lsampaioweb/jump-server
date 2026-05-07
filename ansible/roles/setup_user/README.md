@@ -1,6 +1,6 @@
 # Configure User Settings on Ubuntu Server/Desktop 24.04
 
-This playbook applies user-specific configurations on an **Ubuntu Server/Desktop 24.04**, including **GNOME settings, favorite applications, Git setup, and customizations**.
+This playbook applies user-specific configurations on an **Ubuntu Server/Desktop 24.04**, including **GNOME settings, favorite applications, developer packages, Git setup, and customizations**.
 
 #
 ### 1. Run the User Setup Playbook
@@ -18,14 +18,14 @@ ansible-playbook setup_user.yml -e "inventory_hosts=desktop"
 ### 2. Tasks Performed
 
 ### System Customization
-- Creates a **function to unlock the secret manager** (GNOME Keyring).
 - Sets up the **dark theme** as the system default.
 - Adds **favorite applications to the Dock** and adjusts Dock settings.
 
 ### Software and Package Management
-- Installs **Git** and configures global user name and email (prompted at runtime).
+- Loads OS-specific package vars and installs user packages (including **Git**, **Podman**, and **podman-compose**).
+- Configures **Git** global settings using prompted `git_user_name` and `git_user_email`.
 - Installs and manages **VSCode extensions** for development.
-- Adds the **self-signed Certificate Authority (CA)** to Chrome’s trust store.
+- Imports configured certificates into the user NSS database when `nssdb_certificates` is defined.
 
 ### Git Repository Management
 - Ensures all required **Git directories exist**.
@@ -40,7 +40,7 @@ ansible-playbook setup_user.yml -e "inventory_hosts=desktop"
 
 ### Cleanup and Reboot
 - Removes **unnecessary packages**.
-- Checks if a **reboot is required** and reboots if necessary.
+- Checks whether a **reboot is required** and reboots when needed.
 
 [Go Back](../../README.md)
 
