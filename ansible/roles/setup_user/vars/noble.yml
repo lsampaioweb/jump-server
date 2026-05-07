@@ -1,0 +1,6 @@
+---
+# List of APT packages to be installed.
+apt_packages:
+  - { name: "git" } # Version control system for tracking changes in source code during software development.
+  - { name: "podman" } # Container engine for running and managing containers, similar to Docker.
+  - { name: "podman-compose" } # Tool for defining and running multi-container Podman applications, similar to Docker Compose.

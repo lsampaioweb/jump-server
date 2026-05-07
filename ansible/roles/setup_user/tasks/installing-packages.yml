@@ -1,4 +1,15 @@
 ---
+- name: "Including OS-specific variables for user packages"
+  ansible.builtin.include_vars: "{{ ansible_facts['distribution_release'] }}.yml"
+
+- name: "Installing user APT packages"
+  ansible.builtin.include_role:
+    name: "common"
+    tasks_from: "debian/packages/apt"
+  vars:
+    update_cache: true
+    packages: "{{ apt_packages }}"
+
 - name: "Installing and configuring libsecret credential helper"
   ansible.builtin.include_role:
     name: "common"
@@ -16,6 +27,17 @@
       - {scope: "global", name: "user.email", value: "{{ git_user_email }}"}
       - {scope: "global", name: "pull.rebase", value: "false"}
       - {scope: "global", name: "init.defaultBranch", value: "main"}
+
+- name: "Configuring VSCode settings"
+  ansible.builtin.include_role:
+    name: "common"
+    tasks_from: "debian/packages/vscode-settings"
+    apply:
+      become: false
+  vars:
+    settings:
+      - {name: "keybindings.json"}
+      - {name: "settings.json"}
 
 - name: "Managing vscode extensions"
   ansible.builtin.include_role:
