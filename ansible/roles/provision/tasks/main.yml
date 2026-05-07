@@ -11,3 +11,75 @@
 
     - name: "Installing personal development packages"
       ansible.builtin.include_tasks: "packages.yml"
+
+- name: "Configuring system base settings"
+  tags:
+    - "base_config"
+  block:
+    - name: "Configuring system timezone"
+      ansible.builtin.import_role:
+        name: "common"
+        tasks_from: "debian/os/timezone"
+      vars:
+        timezone: "{{ system_settings.timezone }}"
+
+    - name: "Configuring NTP server"
+      ansible.builtin.import_role:
+        name: "common"
+        tasks_from: "debian/os/ntp-servers"
+      vars:
+        ntp_servers: "{{ system_settings.ntp_servers }}"
+
+- name: "Configuring network and boot settings"
+  tags:
+    - "system_tuning"
+  block:
+    - name: "Standardizing network interface names"
+      ansible.builtin.import_role:
+        name: "common"
+        tasks_from: "debian/network/default-name"
+
+    - name: "Disabling IPv6 system-wide (optional)"
+      ansible.builtin.import_role:
+        name: "common"
+        tasks_from: "debian/network/ipv6-disable"
+      tags:
+        - "never"
+        - "ipv6_disable"
+
+    - name: "Enabling Grub boot menu"
+      ansible.builtin.import_role:
+        name: "common"
+        tasks_from: "debian/os/grub-menu"
+      vars:
+        grub_timeout: "{{ system_settings.grub_timeout }}"
+
+- name: "Configuring baseline security packages"
+  tags:
+    - "security"
+  block:
+    - name: "Installing Fail2ban"
+      ansible.builtin.import_role:
+        name: "common"
+        tasks_from: "debian/packages/fail2ban_install"
+
+    - name: "Configuring Fail2ban jails"
+      ansible.builtin.import_role:
+        name: "common"
+        tasks_from: "debian/packages/fail2ban-configure-jail"
+      vars:
+        jails: "{{ system_settings.fail2ban_jails | default([]) }}"
+
+    - name: "Configuring UFW firewall"
+      ansible.builtin.import_role:
+        name: "common"
+        tasks_from: "debian/os/ufw-install"
+      vars:
+        ufw: "{{ system_settings.ufw }}"
+
+    - name: "Applying UFW firewall rules"
+      ansible.builtin.import_role:
+        name: "common"
+        tasks_from: "debian/os/ufw-configure-rule"
+      vars:
+        rules: "{{ system_settings.ufw.rules | default([]) }}"

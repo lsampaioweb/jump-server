@@ -6,7 +6,6 @@
     params:
       files:
         - "{{ ansible_facts['distribution_release'] }}.yml"
-        - "packages.yml"
       paths:
         - "{{ role_path }}/vars"
 

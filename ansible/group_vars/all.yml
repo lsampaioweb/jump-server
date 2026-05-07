@@ -29,3 +29,26 @@ ansible_password: "{{ lookup('pipe', 'secret-tool lookup password ' + root_passw
 
 # The sudo password.
 ansible_become_password: "{{ ansible_password }}"
+
+# Baseline system settings.
+system_settings:
+  # Maceio is the closest available timezone for Aracaju.
+  timezone: "America/Maceio"
+  ntp_servers:
+    - "ntp-pool.lan.home"
+  grub_timeout: 2
+  ufw:
+    default_incoming_policy: "deny"
+    default_outgoing_policy: "allow"
+    rules:
+      - { rule: "allow", name: "OpenSSH", comment: "Allow remote administration via SSH." }
+
+  # Fail2ban configuration path.
+  fail2ban:
+    # The standard directory for local jail configurations.
+    jail_config_path: "/etc/fail2ban/jail.d"
+
+  # A list of Fail2ban jail configurations to deploy.
+  # This makes it easy to add new rules in the future.
+  fail2ban_jails:
+    - { src: "fail2ban-ssh.conf", dest: "{{ system_settings.fail2ban.jail_config_path }}/ssh.conf" }
