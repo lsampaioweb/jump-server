@@ -15,6 +15,7 @@
       - "org.gnome.seahorse.Application.desktop"
       - "org.gnome.Settings.desktop"
       - "org.gnome.SystemMonitor.desktop"
+      - "drawio_drawio.desktop"
 
 - name: "Configuring GNOME Dock appearance"
   become: false
