@@ -1,20 +1,20 @@
 galaxy_info:
-  author: Luciano Sampaio
-  description: Updates all system packages on an Ubuntu Desktop workstation to the latest version.
+  author: "Luciano Sampaio"
+  description: "Updates all system packages on an Ubuntu Desktop workstation to the latest version."
 
-  license: MIT
+  license: "MIT"
 
   min_ansible_version: "2.15"
   platforms:
-    - name: Ubuntu
+    - name: "Ubuntu"
       versions:
-        - noble
+        - "noble"
 
   galaxy_tags:
-    - proxmox
-    - ubuntu
-    - ansible
-    - desktop
+    - "proxmox"
+    - "ubuntu"
+    - "ansible"
+    - "desktop"
 
 dependencies:
-  - role: common
+  - role: "common"

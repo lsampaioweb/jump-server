@@ -1,21 +1,21 @@
 galaxy_info:
-  author: Luciano Sampaio
-  description: Configures user-specific settings on an Ubuntu Server/Desktop workstation.
+  author: "Luciano Sampaio"
+  description: "Configures user-specific settings on an Ubuntu Server/Desktop workstation."
 
-  license: MIT
+  license: "MIT"
 
   min_ansible_version: "2.15"
   platforms:
-    - name: Ubuntu
+    - name: "Ubuntu"
       versions:
-        - noble
+        - "noble"
 
   galaxy_tags:
-    - proxmox
-    - ubuntu
-    - terraform
-    - ansible
-    - desktop
+    - "proxmox"
+    - "ubuntu"
+    - "terraform"
+    - "ansible"
+    - "desktop"
 
 dependencies:
-  - role: common
+  - role: "common"
