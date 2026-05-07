@@ -61,7 +61,7 @@
     - name: "Installing Fail2ban"
       ansible.builtin.import_role:
         name: "common"
-        tasks_from: "debian/packages/fail2ban_install"
+        tasks_from: "debian/packages/fail2ban-install"
 
     - name: "Configuring Fail2ban jails"
       ansible.builtin.import_role:
