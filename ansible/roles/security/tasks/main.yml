@@ -1,0 +1,8 @@
+---
+- name: "Applying security control 1001: automatic updates"
+  ansible.builtin.import_tasks: "controls/1001/main.yml"
+  tags: ["1001"]
+
+- name: "Applying security control 1002: kernel network baseline"
+  ansible.builtin.import_tasks: "controls/1002/main.yml"
+  tags: ["1002"]

@@ -1,0 +1,20 @@
+---
+- name: "Installing unattended upgrades packages"
+  ansible.builtin.import_role:
+    name: "common"
+    tasks_from: "debian/packages/apt"
+  vars:
+    update_cache: true
+    packages:
+      - { name: "unattended-upgrades" }
+      - { name: "apt-listchanges" }
+
+- name: "Enabling automatic package updates"
+  ansible.builtin.copy:
+    dest: "/etc/apt/apt.conf.d/20auto-upgrades"
+    owner: "root"
+    group: "root"
+    mode: "0644"
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";

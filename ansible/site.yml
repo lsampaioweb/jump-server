@@ -8,5 +8,11 @@
 - name: "Create a user account"
   ansible.builtin.import_playbook: "create_user.yml"
 
+- name: "Preparing the machine with secret manager settings"
+  ansible.builtin.import_playbook: "secret.yml"
+
 - name: "Preparing the machine with my user's settings"
   ansible.builtin.import_playbook: "setup_user.yml"
+
+- name: "Applying security configurations"
+  ansible.builtin.import_playbook: "security.yml"

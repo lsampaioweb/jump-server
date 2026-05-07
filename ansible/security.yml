@@ -1,0 +1,7 @@
+---
+- name: "Applying security configurations"
+  hosts: "{{ inventory_hosts | default('target') }}"
+  become: true
+
+  roles:
+    - "security"
