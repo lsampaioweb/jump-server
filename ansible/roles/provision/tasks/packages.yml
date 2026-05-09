@@ -20,7 +20,7 @@
     autoclean: true
     autoremove: true
 
-- name: "Installing global PIPX packages"
+- name: "Installing PIPX packages"
   ansible.builtin.import_role:
     name: "common"
     tasks_from: "debian/packages/pipx"
