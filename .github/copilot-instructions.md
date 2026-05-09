@@ -94,7 +94,7 @@ Common/shared tasks live in `roles/common/tasks/debian/` and are included via `i
 ## Security Notes
 
 - Passwords are stored in GNOME Secret Manager and accessed via `secret-tool lookup`.
-- CA certificates use the internal homelab PKI (`ca.lan.homelab.crt`).
+- CA certificates use the internal homelab PKI (`root-ca.lan.home.crt`).
 - SSH keys are signed by an internal CA.
 - Sensitive config values are Base64-encoded before committing to version control.
 
