@@ -7,3 +7,9 @@
 # Terraform hidden files should not be committed to Git.
 *.terraform*
 *.tfstate*
+# VS Code Copilot symlinks (pointing to .ia-instructions submodule)
+.github/skills
+.github/agents
+.github/prompts
+.github/instructions
+.github/hooks
