@@ -8,3 +8,6 @@
 *.terraform*
 *.tfstate*
 
+
+# The AI custom files should be ignored.
+.github/
