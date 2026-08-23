@@ -1,4 +1,6 @@
 galaxy_info:
+  role_name: create_user
+  namespace: lsampaioweb
   author: "Luciano Sampaio"
   description: "Creates a local user account on an Ubuntu Desktop workstation with optional sudo privileges."
 

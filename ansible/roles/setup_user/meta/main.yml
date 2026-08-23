@@ -1,4 +1,6 @@
 galaxy_info:
+  role_name: setup_user
+  namespace: lsampaioweb
   author: "Luciano Sampaio"
   description: "Configures user-specific settings on an Ubuntu Server/Desktop workstation."
 

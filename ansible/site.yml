@@ -5,7 +5,7 @@
 - name: "Updating the machine"
   ansible.builtin.import_playbook: "update.yml"
 
-- name: "Create a user account"
+- name: "Creating a user account"
   ansible.builtin.import_playbook: "create_user.yml"
 
 - name: "Preparing the machine with secret manager settings"

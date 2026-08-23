@@ -1,5 +1,5 @@
 ---
-- name: "Ensure all the git directories exists"
+- name: "Ensuring all the git directories exist"
   ansible.builtin.file:
     path: "{{ item.path }}"
     state: "directory"
@@ -22,8 +22,8 @@
     clone: true
     update: true
     recursive: true
-  register: "output"
-  failed_when: (output.msg is defined) and 'Local modifications exist' not in output.msg
+  register: "git_clone_result"
+  failed_when: (git_clone_result.msg is defined) and 'Local modifications exist' not in git_clone_result.msg
   loop:
     - {repo: "homelab-datacenter", dest: "{{ git_path }}/homelab-datacenter"}
     - {repo: "git-template-repository", dest: "{{ git_path }}/git-template-repository"}

@@ -1,5 +1,7 @@
 ---
 galaxy_info:
+  role_name: security
+  namespace: lsampaioweb
   author: "Luciano Sampaio"
   description: "Applies baseline host security controls for Ubuntu Desktop 24.04."
   license: "MIT"

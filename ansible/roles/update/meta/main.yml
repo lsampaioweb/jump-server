@@ -1,4 +1,6 @@
 galaxy_info:
+  role_name: update
+  namespace: lsampaioweb
   author: "Luciano Sampaio"
   description: "Updates all system packages on an Ubuntu Desktop workstation to the latest version."
 
