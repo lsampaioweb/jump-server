@@ -1,5 +1,6 @@
 ---
 - name: "Updating packages"
+  # Valid path: roles/common/tasks/debian/packages/apt.yml, defined in group_vars/all.yml.
   ansible.builtin.include_tasks: "{{ path_packages_apt }}"
   vars:
     update_cache: true
