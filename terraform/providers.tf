@@ -19,6 +19,6 @@ terraform {
 }
 
 provider "proxmox" {
-  pm_api_url      = "https://edge-pve-01.lan.homelab:8006/api2/json"
+  pm_api_url      = "https://pve-01.lan.homelab:8006/api2/json"
   pm_api_token_id = "terraform@pve!terraform"
 }

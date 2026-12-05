@@ -4,7 +4,7 @@ environment = "Staging"
 vm_instances = {
   "01" = {
     # VM
-    target_node = "edge-pve-01"
+    target_node = "pve-01"
     vmid        = 1000
     vcpus       = 4
     memory      = 6144
