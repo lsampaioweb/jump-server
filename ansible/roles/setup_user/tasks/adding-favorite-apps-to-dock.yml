@@ -24,7 +24,11 @@
     value: "{{ item.value }}"
     state: "present"
   loop:
-    - {key: "/org/gnome/shell/extensions/dash-to-dock/dock-position", value: "'LEFT'"}
-    - {key: "/org/gnome/shell/extensions/dash-to-dock/autohide", value: "true"}
-    - {key: "/org/gnome/shell/extensions/dash-to-dock/dock-fixed", value: "false"}
-    - {key: "/org/gnome/shell/extensions/dash-to-dock/extend-height", value: "false"}
+    - key: "/org/gnome/shell/extensions/dash-to-dock/dock-position"
+      value: "'LEFT'"
+    - key: "/org/gnome/shell/extensions/dash-to-dock/autohide"
+      value: "true"
+    - key: "/org/gnome/shell/extensions/dash-to-dock/dock-fixed"
+      value: "false"
+    - key: "/org/gnome/shell/extensions/dash-to-dock/extend-height"
+      value: "false"

@@ -17,4 +17,6 @@ ca_certificate_path: "{{ certificates_authority_path }}/root-ca.lan.home.crt"
 # "C,," -> root.
 # ",,"  -> intermediate.
 nssdb_certificates:
-  - {trust: "C,,", name: "HomeLab-Certificate-Authority", path: "{{ ca_certificate_path }}"}
+  - trust: "C,,"
+    name: "HomeLab-Certificate-Authority"
+    path: "{{ ca_certificate_path }}"

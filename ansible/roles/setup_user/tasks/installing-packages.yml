@@ -23,10 +23,18 @@
       become: false
   vars:
     config:
-      - {scope: "global", name: "user.name", value: "{{ git_user_name }}"}
-      - {scope: "global", name: "user.email", value: "{{ git_user_email }}"}
-      - {scope: "global", name: "pull.rebase", value: "false"}
-      - {scope: "global", name: "init.defaultBranch", value: "main"}
+      - scope: "global"
+        name: "user.name"
+        value: "{{ git_user_name }}"
+      - scope: "global"
+        name: "user.email"
+        value: "{{ git_user_email }}"
+      - scope: "global"
+        name: "pull.rebase"
+        value: "false"
+      - scope: "global"
+        name: "init.defaultBranch"
+        value: "main"
 
 - name: "Configuring VSCode settings"
   ansible.builtin.include_role:
