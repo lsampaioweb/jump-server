@@ -1,5 +1,6 @@
 ---
 - name: "Ensuring the fingerprint of the VM is removed from the known_hosts file"
+  # Valid path: roles/common/tasks/debian/known_hosts/remove.yml, defined in group_vars/all.yml.
   ansible.builtin.include_tasks: "{{ path_debian_known_hosts_remove }}"
   vars:
     delegate_to_host: "{{ groups['ssh_signer'] | first }}"
