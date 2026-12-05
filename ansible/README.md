@@ -53,7 +53,7 @@ The `secret` role configures SSH logins to unlock the keyring automatically. Unt
 1. [Create User](roles/create_user/README.md) - Creates user accounts.
 1. [Secret](roles/secret/README.md) - Configures keyring and secret manager integration.
 1. [Setup User](roles/setup_user/README.md) - Applies personal user settings and configurations.
-1. [Security](roles/security/README.md) - Provides a baseline scaffold for security hardening.
+1. [Security](roles/security/README.md) - Applies baseline security controls (automatic updates, kernel network hardening).
 1. [Restore](roles/restore/README.md) - Restores data from a backup (standalone, not part of site.yml).
 1. [Backup](roles/backup/README.md) - Backs up user data (standalone, not part of site.yml).
 1. [Destroy](roles/destroy/README.md) - Cleans up and removes the machine configuration.
