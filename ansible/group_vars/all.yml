@@ -41,7 +41,9 @@ system_settings:
     default_incoming_policy: "deny"
     default_outgoing_policy: "allow"
     rules:
-      - { rule: "allow", name: "OpenSSH", comment: "Allow remote administration via SSH." }
+      - rule: "allow"
+        name: "OpenSSH"
+        comment: "Allow remote administration via SSH."
 
   # Fail2ban configuration path.
   fail2ban:
@@ -51,4 +53,5 @@ system_settings:
   # A list of Fail2ban jail configurations to deploy.
   # This makes it easy to add new rules in the future.
   fail2ban_jails:
-    - { src: "fail2ban-ssh.conf", dest: "{{ system_settings.fail2ban.jail_config_path }}/ssh.conf" }
+    - src: "fail2ban-ssh.conf"
+      dest: "{{ system_settings.fail2ban.jail_config_path }}/ssh.conf"
