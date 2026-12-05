@@ -24,6 +24,8 @@ ansible-playbook setup_user.yml -e "inventory_hosts=desktop"
 ### Software and Package Management
 - Loads OS-specific package vars and installs user packages (including **Git**, **Podman**, and **podman-compose**).
 - Configures **Git** global settings using prompted `git_user_name` and `git_user_email`.
+- Installs and configures the **libsecret** Git credential helper.
+- Deploys the VSCode `settings.json` and `keybindings.json` files.
 - Installs and manages **VSCode extensions** for development.
 - Imports configured certificates into the user NSS database when `nssdb_certificates` is defined.
 
