@@ -3,7 +3,8 @@ apt_packages:
   # Personal Development Tools - Unique packages not in desktop-standard foundation.
   - {name: "apt-transport-https"} # Ensures HTTPS APT transport is available.
   - {name: "libnss3-tools"} # For managing NSS databases (certutil).
-  - {name: "python3-psutil", state: "latest"} # Required by community.general.dconf (uses system Python).
+  - name: "python3-psutil"
+    state: "latest" # Required by community.general.dconf (uses system Python).
   - {name: "default-jdk"} # Java Development Kit for Java programming.
 
 # Use the interactive user's pipx launcher so the module does not fall back to
@@ -12,9 +13,14 @@ pipx_executable: "{{ lookup('env', 'HOME') }}/.local/bin/pipx"
 
 pipx_packages:
   # Personal Development Environment - Ansible tools for infrastructure management.
-  - {name: "ansible", install_deps: true}
-  - {name: "ansible-lint", install_deps: true}
-  - {name: "ansible", state: "inject", include_injected: true, inject_packages: ["cryptography", "jmespath", "hvac", "certifi", "passlib"]}
+  - name: "ansible"
+    install_deps: true
+  - name: "ansible-lint"
+    install_deps: true
+  - name: "ansible"
+    state: "inject"
+    include_injected: true
+    inject_packages: ["cryptography", "jmespath", "hvac", "certifi", "passlib"]
 
 # This file lists all Ansible Galaxy collections required by this project.
 ansible_galaxy_collections:
