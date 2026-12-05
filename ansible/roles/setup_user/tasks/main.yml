@@ -1,4 +1,7 @@
 ---
+- name: "Adding our self signed certificate authority to the Google Chrome trust database"
+  ansible.builtin.import_tasks: "add-root-ca-to-chrome.yml"
+
 - name: "Installing required packages"
   ansible.builtin.import_tasks: "installing-packages.yml"
 

@@ -1,0 +1,7 @@
+---
+- name: "Adding our self signed certificate authority to the Google Chrome trust database"
+  ansible.builtin.include_role:
+    name: "common"
+    tasks_from: "debian/os/nssdb"
+    apply:
+      become: false
