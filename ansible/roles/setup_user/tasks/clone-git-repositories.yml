@@ -22,8 +22,6 @@
     clone: true
     update: true
     recursive: true
-  register: "git_clone_result"
-  failed_when: (git_clone_result.msg is defined) and 'Local modifications exist' not in git_clone_result.msg
   loop:
     - repo: "homelab-datacenter"
       dest: "{{ git_path }}/homelab-datacenter"
@@ -127,3 +125,7 @@
       dest: "{{ home_path }}/07-home-grafana"
     - repo: "home-edge-k3s"
       dest: "{{ home_path }}/08-home-edge-k3s"
+  loop_control:
+    label: "{{ item.repo }}"
+  register: "git_clone_result"
+  failed_when: (git_clone_result.msg is defined) and 'Local modifications exist' not in git_clone_result.msg
