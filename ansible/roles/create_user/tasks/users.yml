@@ -1,5 +1,6 @@
 ---
 - name: "Creating the local account: '{{ username }}'"
+  no_log: "{{ not (debug | default(false)) }}"
   ansible.builtin.user:
     name: "{{ username }}"
     comment: "{{ username }}"
