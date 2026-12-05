@@ -43,7 +43,7 @@ secret-tool: Cannot create an item in a locked collection.
 
 ### Solution:
 Open the Ubuntu Desktop **GUI interface** (not SSH) to unlock the secret manager.
-This issue will soon be handled automatically by the Ansible playbook.
+The `secret` role configures SSH logins to unlock the keyring automatically. Until it has run, unlock it from the GUI.
 
 #
 ### Roles You Can Execute
